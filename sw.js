@@ -1,6 +1,6 @@
 /* Service worker de Mis Cuentas: deja la app abrible sin conexión.
    Los datos NO pasan por acá: las llamadas a Supabase van siempre directo a la red. */
-const CACHE = 'miscuentas-v6';
+const CACHE = 'miscuentas-v7';
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js';
 const SHELL = [
   './',
@@ -81,7 +81,7 @@ self.addEventListener('notificationclick', event => {
   event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(wins => {
     for (const w of wins) {
       if (w.url.startsWith(self.registration.scope)) {
-        w.postMessage({ type: 'open-avisos' });
+        w.postMessage({ type: 'open-avisos', url });
         return w.focus();
       }
     }
