@@ -86,6 +86,7 @@
   .save-status span:last-child{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
   .dot{width:8px; height:8px; border-radius:50%; background:var(--brand); flex:none;}
   .dot.busy{background:var(--warn);}
+  @media(max-width:480px){ .save-status.ok #saveText{display:none;} .save-status.ok{padding:10px;} }
   .dot.offline{background:var(--ink-faint);}
 
   details.menu{position:relative;}
@@ -129,7 +130,7 @@
   @media(max-width:760px){
     nav.tabs{
       position:fixed; left:0; right:0; bottom:0; z-index:25; margin:0; width:auto; max-width:none;
-      display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0;
+      display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0;
       border-radius:0; padding:6px 4px calc(6px + env(safe-area-inset-bottom));
       background:var(--card); border-top:1px solid var(--line);
     }
@@ -318,6 +319,52 @@
   .badge-currency{font-size:12px; font-weight:700; color:var(--ink-soft); background:var(--surface); border-radius:8px; padding:3px 8px; margin-left:8px; vertical-align:middle;}
   .inline-form{display:flex; align-items:flex-end; gap:10px; flex-wrap:wrap; margin-bottom:16px;}
 
+  /* ---------- gestión: chips, avisos, campana ---------- */
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 14px;}
+  .chip{display:inline-flex; align-items:center; gap:2px; background:var(--surface); border-radius:99px; padding:4px 4px 4px 14px; font-size:15px; font-weight:600; min-height:40px;}
+  .chip button{border:0; background:none; width:32px; height:32px; border-radius:99px; cursor:pointer; color:var(--ink-faint); display:grid; place-items:center;}
+  .chip button:hover{background:var(--neg-soft); color:var(--neg);}
+  .chip button svg{width:16px; height:16px;}
+  .add-row{display:flex; gap:8px; align-items:stretch;}
+  .add-row input{flex:1; min-width:0;}
+  .add-row .btn{white-space:nowrap;}
+  .bell{position:relative; width:44px; height:44px; border-radius:12px; border:0; background:var(--surface); display:grid; place-items:center; cursor:pointer; color:var(--ink);}
+  .bell svg{width:22px; height:22px;}
+  .bell .count{position:absolute; top:3px; right:3px; min-width:19px; height:19px; border-radius:99px; background:var(--neg); color:#fff; font-size:11px; font-weight:800; display:none; place-items:center; padding:0 5px; line-height:1;}
+  .bell .count.on{display:grid;}
+  .venc-list{display:flex; flex-direction:column;}
+  .venc{display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:12px; align-items:center; padding:12px 8px; margin:0 -8px; border-bottom:1px solid var(--line); cursor:pointer; border-radius:12px; text-align:left; background:none; border-left:0; border-right:0; border-top:0; width:calc(100% + 16px);}
+  .venc:last-child{border-bottom:0;}
+  .venc:hover{background:var(--surface);}
+  .venc .ic{width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:var(--brand-soft); color:var(--brand-strong);}
+  .venc .ic svg{width:21px; height:21px;}
+  .venc.late .ic{background:var(--neg-soft); color:var(--neg);}
+  .venc.soon .ic{background:var(--warn-soft); color:var(--warn);}
+  .venc .t{font-weight:700; font-size:16px; line-height:1.3;}
+  .venc .s{font-size:14px; color:var(--ink-soft);}
+  .venc .w{font-size:13px; font-weight:700; color:var(--pos);}
+  .venc.late .w{color:var(--neg);}
+  .venc.soon .w{color:var(--warn);}
+  .venc .a{text-align:right; font-weight:800; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  .push-state{display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:12px; background:var(--surface); font-size:15px; margin-bottom:14px;}
+  .push-state .dot{width:10px; height:10px;}
+  .push-state.off .dot{background:var(--ink-faint);}
+  .push-state.bad{background:var(--neg-soft);}
+  .push-state.bad .dot{background:var(--neg);}
+  .btn-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  button.btn.danger{background:transparent; border-color:var(--line); color:var(--neg);}
+  button.btn.danger:hover{background:var(--neg-soft); filter:none;}
+  .subtabs button.add{color:var(--brand-strong);}
+  .tc-cfg{display:grid; grid-template-columns:minmax(0,1fr) 120px 44px; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line);}
+  .tc-cfg:last-of-type{border-bottom:0;}
+  .tc-cfg .n{font-weight:600;}
+  .tc-cfg input{min-height:40px !important; padding:6px 10px !important;}
+  .note{font-size:14px; color:var(--ink-soft); line-height:1.5; margin:12px 0 0;}
+  .settings-grid{display:grid; gap:16px; grid-template-columns:repeat(2,minmax(0,1fr));}
+  @media(max-width:760px){ .settings-grid{grid-template-columns:minmax(0,1fr);} }
+  .check{display:flex; align-items:center; gap:10px; font-size:15px; margin:4px 0 14px; cursor:pointer;}
+  .check input{width:22px; height:22px; min-height:0 !important; accent-color:var(--brand-strong);}
+
   /* ---------- botón flotante "agregar" ---------- */
   .fab{
     position:fixed; right:max(18px,env(safe-area-inset-right)); bottom:calc(24px + env(safe-area-inset-bottom)); z-index:24;
@@ -422,10 +469,13 @@
     </div>
     <div class="top-actions">
       <div class="save-status" id="saveStatus" title="Estado del guardado"><span class="dot" id="saveDot"></span><span id="saveText">Guardado</span></div>
+      <button class="bell" id="btnBell" aria-label="Vencimientos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="count" id="bellCount"></span></button>
       <details class="menu" id="menu">
         <summary aria-label="Más opciones"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></summary>
         <div class="menu-pop">
           <div class="who" id="userEmail"></div>
+          <button id="btnAvisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Avisos de vencimiento</button>
+          <button id="btnAjustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Categorías y métodos</button>
           <button id="btnExport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M6 10l6 6 6-6"/><path d="M5 20h14"/></svg>Descargar copia</button>
           <button id="btnImport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V8"/><path d="M6 14l6-6 6 6"/><path d="M5 4h14"/></svg>Cargar copia</button>
           <button id="btnLogout" class="danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h11"/></svg>Cerrar sesión</button>
@@ -442,7 +492,8 @@
   <section class="view" id="view-resumen"></section>
   <section class="view" id="view-ingresos"></section>
   <section class="view" id="view-gastos"></section>
-  <section class="view" id="view-auto"></section>
+  <section class="view" id="view-avisos"></section>
+  <section class="view" id="view-ajustes"></section>
   <section class="view" id="view-prestamos"></section>
   <section class="view" id="view-tarjetas"></section>
 
@@ -545,6 +596,7 @@ function setStatus(text, mode){
   if(!dot) return;
   dot.classList.remove('busy', 'offline');
   if(mode) dot.classList.add(mode);
+  document.getElementById('saveStatus').classList.toggle('ok', !mode);
   const short = mode === 'busy' ? (/Sincroniz/.test(text) ? 'Sincronizando…' : 'Guardando…') :
                 mode === 'offline' ? (/No se subió/.test(text) ? 'Sin subir' : 'Sin conexión') : 'Guardado';
   txt.textContent = short;
@@ -599,8 +651,34 @@ function normalizeState(){
   if(!state.gastos) state.gastos = d.gastos;
   if(!state.financiamientos) state.financiamientos = d.financiamientos;
   if(!state.tarjetas) state.tarjetas = d.tarjetas;
-  return migrateFijosToGastos(state);
+  const a = migrateFijosToGastos(state);
+  const b = ensureConfig(state);
+  return a || b;
 }
+
+/* Listas editables (categorías, métodos, tarjetas) y avisos. Solo agrega lo que falta: nunca borra. */
+const TIPOS_PRESTAMO = ['Auto','Personal','Cooperativa','Banco','Hipotecario','Financiera','Otro'];
+function ensureConfig(s){
+  let ch = false;
+  if(!s.config || typeof s.config !== 'object' || Array.isArray(s.config)){ s.config = {}; ch = true; }
+  const c = s.config;
+  if(!Array.isArray(c.catGastos)){ c.catGastos = CAT_GASTOS.slice(); ch = true; }
+  if(!Array.isArray(c.catIngresos)){ c.catIngresos = CAT_INGRESOS.slice(); ch = true; }
+  if(!Array.isArray(c.metodos)){ c.metodos = METODOS_PAGO.slice(); ch = true; }
+  if(!Array.isArray(c.tarjetas)){
+    const names = TARJETAS.slice();
+    (s.tarjetas || []).forEach(t => { if(t && t.tarjeta && !names.includes(t.tarjeta)) names.push(t.tarjeta); });
+    c.tarjetas = names.map(n => ({id: uid(), nombre: n, dia: null}));
+    ch = true;
+  }
+  if(!s.avisos || typeof s.avisos !== 'object'){ s.avisos = {activo: true, dias: 3}; ch = true; }
+  const f = s.financiamientos || {};
+  Object.keys(f).forEach(k => {
+    if(f[k] && !f[k].tipo){ f[k].tipo = k === 'auto' ? 'Auto' : 'Cooperativa'; ch = true; }
+  });
+  return ch;
+}
+const cfg = () => state.config;
 
 /* ---- datos que ya había en este navegador antes de la nube ---- */
 async function readLegacyData(){
@@ -892,12 +970,7 @@ function importBackup(file){
       const data = JSON.parse(e.target.result);
       if(!data || typeof data !== 'object') throw new Error('formato inválido');
       state = data;
-      const d = defaultState();
-      if(!state.ingresos) state.ingresos = d.ingresos;
-      if(!state.gastos) state.gastos = d.gastos;
-      if(!state.fijos) state.fijos = d.fijos;
-      if(!state.financiamientos) state.financiamientos = d.financiamientos;
-      if(!state.tarjetas) state.tarjetas = d.tarjetas;
+      normalizeState();
       saveState();
       renderAll();
       showBanner('<strong>Copia restaurada correctamente.</strong>', false);
@@ -984,20 +1057,21 @@ function computeResumen(mk){
   const ingresosMes = state.ingresos.filter(i => monthKey(i.fecha) === mk)
     .reduce((s,i)=> s + Number(i.monto||0), 0);
 
-  const autoSched = buildSchedule(state.financiamientos.auto);
-  const autoPagado = autoSched.filter(r => monthKey(r.fecha) === mk).reduce((s,r)=> s + r.pagado, 0);
-
-  const p1Sched = buildSchedule(state.financiamientos.prest1);
-  const p1Pagado = p1Sched.filter(r => monthKey(r.fecha) === mk).reduce((s,r)=> s + r.pagado, 0);
-
-  const p2Sched = buildSchedule(state.financiamientos.prest2);
-  const p2Pagado = p2Sched.filter(r => monthKey(r.fecha) === mk).reduce((s,r)=> s + r.pagado, 0);
+  // préstamos: en guaraníes suman a los gastos; en dólares se muestran aparte
+  const finPagado = {};
+  let prestGs = 0, prestUsd = 0;
+  Object.keys(state.financiamientos).forEach(id => {
+    const f = state.financiamientos[id];
+    const p = buildSchedule(f).filter(r => monthKey(r.fecha) === mk).reduce((s,r)=> s + r.pagado, 0);
+    finPagado[id] = p;
+    if(f.moneda === 'USD') prestUsd += p; else prestGs += p;
+  });
 
   const tarjetasPagado = state.tarjetas.filter(t => monthKey(t.fechaVenc) === mk)
     .reduce((s,t)=> s + Number(t.pagado||0), 0);
 
   const gastosPorCategoria = {};
-  CAT_GASTOS.forEach(c => gastosPorCategoria[c] = 0);
+  cfg().catGastos.forEach(c => gastosPorCategoria[c] = 0);
   state.gastos.filter(g => monthKey(g.fecha) === mk).forEach(g => {
     gastosPorCategoria[g.categoria] = (gastosPorCategoria[g.categoria]||0) + Number(g.monto||0);
   });
@@ -1005,10 +1079,10 @@ function computeResumen(mk){
   const alquiler = gastosPorCategoria['Alquiler'] || 0;
   const seguro = gastosPorCategoria['Seguro'] || 0;
 
-  const totalGastosGs = p1Pagado + p2Pagado + tarjetasPagado + gastosVariablesTotal;
+  const totalGastosGs = prestGs + tarjetasPagado + gastosVariablesTotal;
   const balanceGs = ingresosMes - totalGastosGs;
 
-  return { ingresosMes, alquiler, seguro, autoPagado, p1Pagado, p2Pagado, tarjetasPagado,
+  return { ingresosMes, alquiler, seguro, finPagado, prestGs, prestUsd, tarjetasPagado,
            gastosPorCategoria, gastosVariablesTotal, totalGastosGs, balanceGs };
 }
 
@@ -1025,13 +1099,12 @@ const TABS = [
   {id:'resumen', label:'Resumen', short:'Inicio'},
   {id:'ingresos', label:'Ingresos', short:'Ingresos'},
   {id:'gastos', label:'Gastos', short:'Gastos'},
-  {id:'auto', label:'Cuota Auto', short:'Auto'},
   {id:'prestamos', label:'Préstamos', short:'Préstamos'},
   {id:'tarjetas', label:'Tarjetas', short:'Tarjetas'},
 ];
 let currentTab = 'resumen';
 let resumenMonth = todayMonthKey();
-let prestamoSubtab = 'prest1';
+let prestamoSubtab = null;
 
 function renderTabs(){
   const nav = document.getElementById('tabs');
@@ -1044,16 +1117,20 @@ function renderTabs(){
 }
 
 function renderAll(){
+  if(currentTab === 'auto'){ currentTab = 'prestamos'; prestamoSubtab = 'auto'; }
+  if(!document.getElementById('view-'+currentTab)) currentTab = 'resumen';
   renderTabs();
   document.querySelectorAll('section.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-'+currentTab).classList.add('active');
   if(currentTab==='resumen') renderResumen();
   if(currentTab==='ingresos') renderIngresos();
   if(currentTab==='gastos') renderGastos();
-  if(currentTab==='auto') renderFinanciamiento('auto');
   if(currentTab==='prestamos') renderPrestamos();
   if(currentTab==='tarjetas') renderTarjetas();
+  if(currentTab==='avisos') renderAvisos();
+  if(currentTab==='ajustes') renderAjustes();
   updateFab();
+  updateBell();
 }
 
 /* ============================= VISTA: RESUMEN ============================= */
@@ -1098,9 +1175,13 @@ function renderResumen(){
       <div class="hero-split">
         <div><div class="k">Ingresos</div><div class="v">${fmtGs(r.ingresosMes)}</div>${deltaHtml(deltaIngresos, true, true)}</div>
         <div><div class="k">Gastos</div><div class="v">${fmtGs(r.totalGastosGs)}</div>${deltaHtml(deltaGastos, false, true)}</div>
-        <div><div class="k">Cuota auto</div><div class="v">${fmtUsd(r.autoPagado)}</div><div class="d">Pagado este mes</div></div>
+        ${Object.values(state.financiamientos).some(f=>f.moneda==='USD')
+          ? `<div><div class="k">Cuotas en US$</div><div class="v">${fmtUsd(r.prestUsd)}</div><div class="d">Pagado este mes</div></div>`
+          : `<div><div class="k">Préstamos</div><div class="v">${fmtGs(r.prestGs)}</div><div class="d">Pagado este mes</div></div>`}
       </div>
     </div>
+
+    <div id="resVenc"></div>
 
     <div class="grid cols-2" style="margin-bottom:16px;">
       <div class="card">
@@ -1146,21 +1227,22 @@ function renderResumen(){
   });
 
   // --- Financiamientos: filas clicables que llevan a su hoja ---
-  const fijosItems = [
-    {name:'Préstamo Coop. Universitaria', val:r.p1Pagado, tab:'prestamos'},
-    {name:'Préstamo Coop. Construcción', val:r.p2Pagado, tab:'prestamos'},
-    {name:'Tarjetas de crédito', val:r.tarjetasPagado, tab:'tarjetas'},
-  ];
-  const maxFijo = Math.max(1, ...fijosItems.map(i=>i.val));
+  const fijosItems = Object.keys(state.financiamientos).map(id => ({
+    name: state.financiamientos[id].nombre || 'Préstamo', val: r.finPagado[id] || 0, tab:'prestamos', sub:id,
+    usd: state.financiamientos[id].moneda === 'USD'
+  }));
+  fijosItems.push({name:'Tarjetas de crédito', val:r.tarjetasPagado, tab:'tarjetas', usd:false});
+  const maxGs = Math.max(1, ...fijosItems.filter(i=>!i.usd).map(i=>i.val));
+  const maxUsd = Math.max(1, ...fijosItems.filter(i=>i.usd).map(i=>i.val));
   document.getElementById('barFijos').innerHTML = fijosItems.map(i => `
-    <div class="bar-row clickable" data-goto="${i.tab}" title="Ir a ${esc(i.name)}">
+    <div class="bar-row clickable" data-goto="${i.tab}" ${i.sub ? `data-sub="${esc(i.sub)}"` : ''} title="Ir a ${esc(i.name)}">
       <div class="name">${esc(i.name)}</div>
-      <div class="track"><div class="fill" style="width:${Math.round(i.val/maxFijo*100)}%"></div></div>
-      <div class="amt">${fmtGs(i.val)}</div>
+      <div class="track"><div class="fill" style="width:${Math.round(i.val/(i.usd?maxUsd:maxGs)*100)}%"></div></div>
+      <div class="amt">${i.usd ? fmtUsd(i.val) : fmtGs(i.val)}</div>
     </div>
   `).join('');
 
-  const gastosItems = CAT_GASTOS.map(c => ({name:c, val:r.gastosPorCategoria[c]||0}));
+  const gastosItems = Object.keys(r.gastosPorCategoria).map(c => ({name:c, val:r.gastosPorCategoria[c]||0}));
   const maxGasto = Math.max(1, ...gastosItems.map(i=>i.val));
   document.getElementById('barGastos').innerHTML = gastosItems.map(i => `
     <div class="bar-row clickable" data-goto="gastos" title="Ir a Gastos">
@@ -1173,7 +1255,8 @@ function renderResumen(){
   el.querySelectorAll('[data-goto]').forEach(row=>{
     row.addEventListener('click', ()=>{
       currentTab = row.dataset.goto;
-      renderAll();
+      if(row.dataset.sub) prestamoSubtab = row.dataset.sub;
+      renderAll(); window.scrollTo({top:0});
     });
   });
 
@@ -1226,6 +1309,7 @@ function renderResumen(){
         'Gastaste más de lo que ingresó este mes.'}
     </div>
   `;
+  renderResumenVenc();
 }
 
 /* ============================= VISTA: INGRESOS ============================= */
@@ -1242,7 +1326,7 @@ function renderIngresos(){
         <div class="field"><label>Fecha</label><input type="date" id="ing-fecha" value="${todayISO()}"></div>
         <div class="field"><label>Concepto</label><input type="text" id="ing-concepto" placeholder="Ej: Sueldo"></div>
         <div class="field"><label>Categoría</label>
-          <select id="ing-categoria">${CAT_INGRESOS.map(c=>`<option>${c}</option>`).join('')}</select>
+          <select id="ing-categoria">${cfg().catIngresos.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
         </div>
         <div class="field"><label>Monto (₲)</label><input type="number" inputmode="decimal" id="ing-monto" placeholder="0"></div>
       </div>
@@ -1300,12 +1384,12 @@ function renderGastos(){
         <div class="field"><label>Fecha</label><input type="date" id="gas-fecha" value="${todayISO()}"></div>
         <div class="field" style="grid-column:span 2;"><label>Descripción</label><input type="text" id="gas-desc" placeholder="Ej: Supermercado"></div>
         <div class="field"><label>Categoría</label>
-          <select id="gas-categoria">${CAT_GASTOS.map(c=>`<option>${c}</option>`).join('')}</select>
+          <select id="gas-categoria">${cfg().catGastos.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
         </div>
       </div>
       <div class="field-row">
         <div class="field"><label>Método de pago</label>
-          <select id="gas-metodo">${METODOS_PAGO.map(c=>`<option>${c}</option>`).join('')}</select>
+          <select id="gas-metodo">${cfg().metodos.map(c=>`<option>${esc(c)}</option>`).join('')}</select>
         </div>
         <div class="field"><label>Monto (₲)</label><input type="number" inputmode="decimal" id="gas-monto" placeholder="0"></div>
       </div>
@@ -1368,9 +1452,11 @@ function renderFinanciamiento(key, targetEl){
   el.innerHTML = `
     ${key!=='auto' ? '' : ''}
     <div class="card" style="margin-bottom:18px;">
-      <h2>${esc(f.nombre)} <span class="badge-currency">${moneda}</span></h2>
-      <p class="hint">Ajustá estos parámetros si cambian; las fechas y montos de cada cuota se recalculan solos.</p>
+      <h2>${esc(f.nombre)} <span class="badge-currency">${moneda === 'USD' ? 'US$' : '₲'}</span></h2>
+      <p class="hint">Ajustá estos datos si cambian; las fechas y montos de cada cuota se recalculan solos.</p>
       <div class="params-grid">
+        <div class="field"><label>Nombre</label><input type="text" data-p="nombre" data-k="${key}" value="${esc(f.nombre)}"></div>
+        <div class="field"><label>Tipo</label><select data-p="tipo" data-k="${key}">${TIPOS_PRESTAMO.map(t=>`<option ${t===f.tipo?'selected':''}>${t}</option>`).join('')}</select></div>
         <div class="field"><label>Monto financiado</label><input type="number" inputmode="decimal" data-p="montoFinanciado" data-k="${key}" value="${f.montoFinanciado}"></div>
         <div class="field"><label>Cuota mensual</label><input type="number" inputmode="decimal" data-p="cuotaMensual" data-k="${key}" value="${f.cuotaMensual}"></div>
         <div class="field"><label>Cantidad de cuotas</label><input type="number" inputmode="decimal" data-p="cantidadCuotas" data-k="${key}" value="${f.cantidadCuotas}"></div>
@@ -1422,17 +1508,27 @@ function renderFinanciamiento(key, targetEl){
         </table>
       </div>
     </div>
+    <div class="btn-row" style="margin-top:16px;">
+      <button class="btn danger" id="finDel">Eliminar este préstamo</button>
+    </div>
   `;
 
+  el.querySelector('#finDel').addEventListener('click', ()=>{
+    if(!confirm(`¿Eliminar "${f.nombre}" y todas sus cuotas cargadas? No se puede deshacer.`)) return;
+    delete state.financiamientos[key];
+    prestamoSubtab = Object.keys(state.financiamientos)[0] || 'nuevo';
+    saveState(); renderPrestamos();
+  });
   el.querySelectorAll('[data-p]').forEach(input=>{
     input.addEventListener('change', ()=>{
       const p = input.dataset.p;
       const k = input.dataset.k;
       let val = input.value;
       if(input.type === 'number') val = Number(val)||0;
+      if(p === 'nombre' && !String(val).trim()) { input.value = state.financiamientos[k].nombre; return; }
       state.financiamientos[k][p] = val;
       saveState();
-      renderFinanciamiento(k, el);
+      if(p === 'nombre') renderPrestamos(); else renderFinanciamiento(k, el);
     });
   });
   el.querySelectorAll('[data-pagado]').forEach(input=>{
@@ -1462,20 +1558,75 @@ function renderFinanciamiento(key, targetEl){
 /* ============================= VISTA: PRÉSTAMOS (2 sub-tabs) ============================= */
 function renderPrestamos(){
   const el = document.getElementById('view-prestamos');
+  const ids = Object.keys(state.financiamientos);
+  if(!prestamoSubtab || (prestamoSubtab !== 'nuevo' && !state.financiamientos[prestamoSubtab])) prestamoSubtab = ids[0] || 'nuevo';
   el.innerHTML = `
     <h2 class="section-title">Préstamos</h2>
-    <p class="section-desc">Cooperativa Universitaria y Cooperativa de la Construcción, cada uno con su propio plan de pagos.</p>
+    <p class="section-desc">Auto, cooperativas, bancos: cada crédito con su plan de pagos. Tocá <strong>+ Nuevo</strong> para agregar uno.</p>
     <div class="subtabs" id="prestSubtabs">
-      <button data-sub="prest1" class="${prestamoSubtab==='prest1'?'active':''}">Coop. Universitaria</button>
-      <button data-sub="prest2" class="${prestamoSubtab==='prest2'?'active':''}">Coop. Construcción</button>
+      ${ids.map(id => `<button data-sub="${esc(id)}" class="${prestamoSubtab===id?'active':''}">${esc(state.financiamientos[id].nombre || 'Préstamo')}</button>`).join('')}
+      <button data-sub="nuevo" class="add ${prestamoSubtab==='nuevo'?'active':''}">+ Nuevo</button>
     </div>
     <div id="prestContent"></div>
   `;
-  document.querySelectorAll('#prestSubtabs button').forEach(b=>{
-    b.addEventListener('click', ()=>{ prestamoSubtab = b.dataset.sub; renderPrestamos(); });
+  el.querySelectorAll('#prestSubtabs button').forEach(b=>{
+    b.addEventListener('click', ()=>{ prestamoSubtab = b.dataset.sub; renderPrestamos(); updateFab(); });
   });
   const contentEl = document.getElementById('prestContent');
-  renderFinanciamiento(prestamoSubtab, contentEl);
+  if(prestamoSubtab === 'nuevo') renderNuevoPrestamo(contentEl);
+  else renderFinanciamiento(prestamoSubtab, contentEl);
+}
+
+function renderNuevoPrestamo(el){
+  el.innerHTML = `
+    <div class="card">
+      <h2>Nuevo préstamo</h2>
+      <p class="hint">Con estos datos armamos el plan de cuotas y te avisamos antes de cada vencimiento.</p>
+      <div class="field-row">
+        <div class="field"><label for="np-nombre">Nombre</label><input type="text" id="np-nombre" placeholder="Ej: Préstamo Banco Familiar"></div>
+        <div class="field"><label for="np-tipo">Tipo</label><select id="np-tipo">${TIPOS_PRESTAMO.map(t=>`<option>${t}</option>`).join('')}</select></div>
+        <div class="field"><label for="np-moneda">Moneda</label><select id="np-moneda"><option value="PYG">Guaraníes (₲)</option><option value="USD">Dólares (US$)</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label for="np-monto">Monto financiado</label><input type="number" inputmode="decimal" id="np-monto" placeholder="0"></div>
+        <div class="field"><label for="np-cuota">Cuota mensual</label><input type="number" inputmode="decimal" id="np-cuota" placeholder="0"></div>
+        <div class="field"><label for="np-cant">Cantidad de cuotas</label><input type="number" inputmode="numeric" id="np-cant" placeholder="12"></div>
+        <div class="field"><label for="np-fecha">Vencimiento 1ra cuota</label><input type="date" id="np-fecha" value="${todayISO()}"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="np-ref"> Tiene cuotas con refuerzo</label>
+      <div class="field-row" id="np-refbox" style="display:none;">
+        <div class="field"><label for="np-ref1">Cuota N° del 1er refuerzo</label><input type="number" inputmode="numeric" id="np-ref1" placeholder="12"></div>
+        <div class="field"><label for="np-reff">Cada cuántas cuotas</label><input type="number" inputmode="numeric" id="np-reff" placeholder="12"></div>
+        <div class="field"><label for="np-refm">Monto del refuerzo</label><input type="number" inputmode="decimal" id="np-refm" placeholder="0"></div>
+      </div>
+      <div class="auth-msg" id="np-msg" style="text-align:left;"></div>
+      <button class="btn" id="np-add">Guardar préstamo</button>
+    </div>
+  `;
+  const v = id => document.getElementById(id).value;
+  document.getElementById('np-ref').addEventListener('change', e=>{
+    document.getElementById('np-refbox').style.display = e.target.checked ? '' : 'none';
+  });
+  document.getElementById('np-add').addEventListener('click', ()=>{
+    const msg = document.getElementById('np-msg');
+    const nombre = v('np-nombre').trim();
+    const cuota = Number(v('np-cuota')), cant = Math.round(Number(v('np-cant'))), fecha = v('np-fecha');
+    if(!nombre){ msg.textContent = 'Poné un nombre para el préstamo.'; msg.className = 'auth-msg error'; return; }
+    if(!(cuota > 0) || !(cant > 0) || cant > 600 || !fecha){ msg.textContent = 'Completá la cuota mensual, la cantidad de cuotas y la fecha de la primera.'; msg.className = 'auth-msg error'; return; }
+    const conRef = document.getElementById('np-ref').checked;
+    const id = 'fin_' + uid();
+    state.financiamientos[id] = {
+      nombre, tipo: v('np-tipo'), moneda: v('np-moneda'),
+      montoFinanciado: Number(v('np-monto')) || cuota * cant, cuotaMensual: cuota, cantidadCuotas: cant,
+      fechaPrimera: fecha,
+      firstRefuerzoCuota: conRef ? (Math.round(Number(v('np-ref1'))) || 12) : null,
+      refuerzoFreq: conRef ? (Math.round(Number(v('np-reff'))) || 12) : null,
+      montoRefuerzo: conRef ? (Number(v('np-refm')) || 0) : 0,
+      entregaInicial: 0, fechaCompra: null, cuotas: {}
+    };
+    prestamoSubtab = id;
+    saveState(); renderPrestamos(); window.scrollTo({top:0});
+  });
 }
 
 /* ============================= VISTA: TARJETAS ============================= */
@@ -1486,10 +1637,27 @@ function renderTarjetas(){
     <h2 class="section-title">Tarjetas de crédito</h2>
     <p class="section-desc">Un resumen por tarjeta y por mes; el saldo y el estado se calculan solos.</p>
     <div class="card" style="margin-bottom:18px;">
+      <h2>Mis tarjetas</h2>
+      <p class="hint">Agregá o quitá tarjetas. Con el día de vencimiento te avisamos aunque todavía no hayas cargado el resumen.</p>
+      <div id="tcCfg">
+        ${cfg().tarjetas.length ? cfg().tarjetas.map(c=>`
+          <div class="tc-cfg">
+            <div class="n">${esc(c.nombre)}</div>
+            <input type="number" inputmode="numeric" min="1" max="31" placeholder="Día venc." aria-label="Día de vencimiento de ${esc(c.nombre)}" data-tcdia="${esc(c.id)}" value="${c.dia||''}">
+            <button class="icon-btn" data-tcdel="${esc(c.id)}" title="Quitar tarjeta" aria-label="Quitar ${esc(c.nombre)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+          </div>`).join('') : '<p class="empty" style="padding:16px;">No tenés tarjetas cargadas.</p>'}
+      </div>
+      <div class="add-row" style="margin-top:12px;">
+        <input type="text" id="tc-nueva" placeholder="Nombre de la tarjeta" aria-label="Nombre de la tarjeta nueva">
+        <input type="number" inputmode="numeric" min="1" max="31" id="tc-nueva-dia" placeholder="Día" aria-label="Día de vencimiento" style="flex:0 0 86px;">
+        <button class="btn" id="tc-nueva-add">Agregar</button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:18px;">
       <h2>Agregar resumen</h2>
       <div class="field-row">
         <div class="field"><label>Tarjeta</label>
-          <select id="tc-tarjeta">${TARJETAS.map(t=>`<option>${t}</option>`).join('')}</select>
+          <select id="tc-tarjeta">${cfg().tarjetas.map(t=>`<option>${esc(t.nombre)}</option>`).join('')}</select>
         </div>
         <div class="field"><label>Fecha de vencimiento</label><input type="date" id="tc-fecha" value="${todayISO()}"></div>
         <div class="field"><label>Monto facturado (₲)</label><input type="number" inputmode="decimal" id="tc-facturado" placeholder="0"></div>
@@ -1533,9 +1701,34 @@ function renderTarjetas(){
     const facturado = Number(document.getElementById('tc-facturado').value)||0;
     const minimo = Number(document.getElementById('tc-minimo').value)||0;
     const pagado = Number(document.getElementById('tc-pagado').value)||0;
-    if(!fechaVenc || !facturado) return;
+    if(!tarjeta || !fechaVenc || !facturado) return;
     state.tarjetas.push({id:uid(), tarjeta, fechaVenc, facturado, minimo, pagado});
     saveState(); renderTarjetas();
+  });
+  document.getElementById('tc-nueva-add').addEventListener('click', ()=>{
+    const nombre = document.getElementById('tc-nueva').value.trim();
+    const dia = Math.round(Number(document.getElementById('tc-nueva-dia').value)) || null;
+    if(!nombre) return;
+    if(cfg().tarjetas.some(t => t.nombre.toLowerCase() === nombre.toLowerCase())){ alert('Ya tenés una tarjeta con ese nombre.'); return; }
+    cfg().tarjetas.push({id: uid(), nombre, dia: dia && dia >= 1 && dia <= 31 ? dia : null});
+    saveState(); renderTarjetas();
+  });
+  el.querySelectorAll('[data-tcdia]').forEach(inp=>{
+    inp.addEventListener('change', ()=>{
+      const c = cfg().tarjetas.find(t => t.id === inp.dataset.tcdia); if(!c) return;
+      const d = Math.round(Number(inp.value));
+      c.dia = d >= 1 && d <= 31 ? d : null;
+      inp.value = c.dia || '';
+      saveState(); updateBell();
+    });
+  });
+  el.querySelectorAll('[data-tcdel]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const c = cfg().tarjetas.find(t => t.id === b.dataset.tcdel); if(!c) return;
+      if(!confirm(`¿Quitar la tarjeta "${c.nombre}"? Los resúmenes que ya cargaste se mantienen.`)) return;
+      cfg().tarjetas = cfg().tarjetas.filter(t => t.id !== c.id);
+      saveState(); renderTarjetas();
+    });
   });
   el.querySelectorAll('[data-del]').forEach(b=>{
     b.addEventListener('click', ()=>{
@@ -1544,6 +1737,308 @@ function renderTarjetas(){
       saveState(); renderTarjetas();
     });
   });
+}
+
+/* ===== VENCIMIENTOS (mismo código en la app y en el aviso diario del servidor) ===== */
+function vAddMonths(dateStr, n){
+  const [y,m,d] = dateStr.split('-').map(Number);
+  const t = (m-1) + n, ny = y + Math.floor(t/12), nm = ((t%12)+12)%12 + 1;
+  const dim = new Date(ny, nm, 0).getDate();
+  return `${ny}-${String(nm).padStart(2,'0')}-${String(Math.min(d, dim)).padStart(2,'0')}`;
+}
+function vDiff(a, b){ // días de a hasta b (fechas ISO)
+  return Math.round((Date.UTC(...b.split('-').map((x,i)=>i===1?x-1:+x)) - Date.UTC(...a.split('-').map((x,i)=>i===1?x-1:+x))) / 86400000);
+}
+function vSchedule(f){
+  const rows = [];
+  const n = Math.min(600, Number(f.cantidadCuotas)||0);
+  if(!f.fechaPrimera) return rows;
+  for(let k=1; k<=n; k++){
+    const fecha = vAddMonths(f.fechaPrimera, k-1);
+    const esRef = f.firstRefuerzoCuota != null && f.refuerzoFreq && k >= f.firstRefuerzoCuota && (k - f.firstRefuerzoCuota) % f.refuerzoFreq === 0;
+    const pago = (f.cuotas && f.cuotas[k]) || {};
+    const ref = pago.refuerzo != null ? pago.refuerzo : (esRef ? (f.montoRefuerzo||0) : 0);
+    const total = (Number(f.cuotaMensual)||0) + (Number(ref)||0);
+    rows.push({numero:k, fecha, total, pagado: Number(pago.pagado)||0, saldo: total - (Number(pago.pagado)||0)});
+  }
+  return rows;
+}
+/* Devuelve los pagos pendientes que vencen hasta dentro de `dias` días (y los atrasados de los últimos 90).
+   Cada item: {key, tipo, titulo, detalle, fecha, dias (negativo = atrasado), monto, moneda, tab, ref} */
+function computeVencimientos(s, hoy, dias){
+  const out = [];
+  if(!s) return out;
+  const lim = dias == null ? 3 : Number(dias);
+  const ok = f => { const d = vDiff(hoy, f); return d <= lim && d >= -90 ? d : null; };
+  const fins = s.financiamientos || {};
+  Object.keys(fins).forEach(id => {
+    const f = fins[id]; if(!f || f.archivado) return;
+    vSchedule(f).forEach(r => {
+      if(r.saldo <= 0) return;
+      const d = ok(r.fecha); if(d == null) return;
+      out.push({key:`fin:${id}:${r.numero}`, tipo:'prestamo', titulo:f.nombre || 'Préstamo', detalle:`Cuota ${r.numero} de ${f.cantidadCuotas}`,
+        fecha:r.fecha, dias:d, monto:r.saldo, moneda:f.moneda === 'USD' ? 'USD' : 'PYG', tab:'prestamos', ref:id});
+    });
+  });
+  const res = Array.isArray(s.tarjetas) ? s.tarjetas : [];
+  res.forEach(t => {
+    const saldo = (Number(t.facturado)||0) - (Number(t.pagado)||0);
+    if(saldo <= 0 || !t.fechaVenc) return;
+    const d = ok(t.fechaVenc); if(d == null) return;
+    out.push({key:`tc:${t.id}`, tipo:'tarjeta', titulo:t.tarjeta, detalle:'Resumen de tarjeta', fecha:t.fechaVenc, dias:d,
+      monto:saldo, minimo:Number(t.minimo)||0, moneda:'PYG', tab:'tarjetas', ref:t.tarjeta});
+  });
+  // tarjetas con día de vencimiento fijo y sin resumen cargado para ese vencimiento
+  const cfg = (s.config && Array.isArray(s.config.tarjetas)) ? s.config.tarjetas : [];
+  cfg.forEach(c => {
+    const dia = Number(c.dia); if(!dia || dia < 1 || dia > 31) return;
+    const enMes = (y, m) => `${y}-${String(m).padStart(2,'0')}-${String(Math.min(dia, new Date(y, m, 0).getDate())).padStart(2,'0')}`;
+    let [y,m] = hoy.split('-').map(Number);
+    let cand = enMes(y, m);
+    if(cand < hoy){ m++; if(m > 12){ m = 1; y++; } cand = enMes(y, m); }
+    const d = vDiff(hoy, cand); if(d > lim) return;
+    const mk = cand.slice(0,7);
+    if(res.some(t => t.tarjeta === c.nombre && (t.fechaVenc||'').slice(0,7) === mk)) return;
+    out.push({key:`tcdia:${c.id}:${mk}`, tipo:'tarjeta-dia', titulo:c.nombre, detalle:'Vence tu tarjeta (todavía no cargaste el resumen)', fecha:cand, dias:d, monto:null, moneda:'PYG', tab:'tarjetas', ref:c.nombre});
+  });
+  out.sort((a,b) => a.fecha.localeCompare(b.fecha) || a.titulo.localeCompare(b.titulo));
+  return out;
+}
+function vCuando(d){
+  if(d < -1) return `Venció hace ${-d} días`;
+  if(d === -1) return 'Venció ayer';
+  if(d === 0) return 'Vence hoy';
+  if(d === 1) return 'Vence mañana';
+  return `Vence en ${d} días`;
+}
+function vMonto(it){
+  if(it.monto == null) return '';
+  const n = Number(it.monto)||0;
+  return it.moneda === 'USD' ? 'US$ ' + n.toLocaleString('en-US', {maximumFractionDigits:2}) : '₲ ' + Math.round(n).toLocaleString('es-PY');
+}
+
+/* ============================= AVISOS DE VENCIMIENTO ============================= */
+const VAPID_PUBLIC = 'BJlUenYPVbLoff0FXrvU7gqOEtPyCUvSuLi91LSSgm5rwSzAsjOAdq0t6M9nKiC8TSDcvH7rYk9Pcm7FkKf4tsY';
+const VENC_ICONS = {
+  prestamo:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+  tarjeta:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/>',
+  'tarjeta-dia':'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/>'
+};
+function hoyLocal(){ const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function diasAviso(){ const d = Number(state && state.avisos && state.avisos.dias); return d >= 0 && d <= 30 ? d : 3; }
+function vencPendientes(horizonte){
+  const items = computeVencimientos(state, hoyLocal(), horizonte == null ? diasAviso() : horizonte);
+  // cuotas atrasadas del mismo préstamo: una sola fila
+  const out = [], grupos = {};
+  items.forEach(it => {
+    if(it.tipo === 'prestamo' && it.dias < 0){
+      const g = grupos[it.ref];
+      if(g){ g.n++; g.monto += it.monto; g.detalle = `${g.n} cuotas atrasadas · desde ${fmtDateShort(g.fecha)}`; return; }
+      const ng = Object.assign({}, it, {n: 1});
+      grupos[it.ref] = ng; out.push(ng); return;
+    }
+    out.push(it);
+  });
+  return out;
+}
+function vencHtml(items){
+  return `<div class="venc-list">${items.map((it, i) => `
+    <button class="venc ${it.dias < 0 ? 'late' : it.dias <= 1 ? 'soon' : ''}" data-vi="${i}">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${VENC_ICONS[it.tipo]}</svg></span>
+      <span style="min-width:0;"><div class="t">${esc(it.titulo)}</div><div class="s">${esc(it.detalle)}${it.n > 1 ? '' : ' · ' + fmtDateShort(it.fecha)}</div><div class="w">${vCuando(it.dias)}</div></span>
+      <span class="a">${esc(vMonto(it))}</span>
+    </button>`).join('')}</div>`;
+}
+function wireVenc(root, items){
+  root.querySelectorAll('[data-vi]').forEach(b => b.addEventListener('click', ()=>{
+    const it = items[Number(b.dataset.vi)];
+    currentTab = it.tab;
+    if(it.tipo === 'prestamo') prestamoSubtab = it.ref;
+    renderAll(); window.scrollTo({top:0});
+  }));
+}
+function updateBell(){
+  const c = document.getElementById('bellCount');
+  if(!c || !state) return;
+  const n = vencPendientes().length;
+  c.textContent = n > 9 ? '9+' : String(n);
+  c.classList.toggle('on', n > 0);
+  document.getElementById('btnBell').setAttribute('aria-label', n ? `Vencimientos: ${n} pendientes` : 'Vencimientos');
+}
+function renderResumenVenc(){
+  const box = document.getElementById('resVenc');
+  if(!box) return;
+  const items = vencPendientes();
+  if(!items.length){ box.innerHTML = ''; return; }
+  const top = items.slice(0, 3);
+  box.innerHTML = `<div class="card" style="margin-bottom:16px;">
+    <h2>Por vencer</h2>
+    <p class="hint">Pagos pendientes de los próximos ${diasAviso()} días y los atrasados.</p>
+    ${vencHtml(top)}
+    ${items.length > 3 ? `<button class="btn ghost" id="verVenc" style="margin-top:10px;">Ver los ${items.length}</button>` : ''}
+  </div>`;
+  wireVenc(box, top);
+  const b = document.getElementById('verVenc');
+  if(b) b.addEventListener('click', ()=>{ currentTab = 'avisos'; renderAll(); window.scrollTo({top:0}); });
+}
+
+function pushSupported(){ return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
+function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+function isStandalone(){ return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; }
+function b64uToU8(b){ const p = '='.repeat((4 - b.length % 4) % 4); const r = atob((b + p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(r, c => c.charCodeAt(0)); }
+async function getPushSub(){
+  if(!pushSupported()) return null;
+  const reg = await navigator.serviceWorker.getRegistration();
+  return reg ? reg.pushManager.getSubscription() : null;
+}
+async function savePushSub(sub){
+  const j = sub.toJSON();
+  const {error} = await sb.from('push_subs').upsert({endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, user_agent: navigator.userAgent.slice(0, 200)}, {onConflict: 'endpoint'});
+  if(error) throw error;
+}
+async function activarAvisos(){
+  if(!pushSupported()) throw new Error('nosoporta');
+  const perm = await Notification.requestPermission();
+  if(perm !== 'granted') throw new Error('permiso');
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64uToU8(VAPID_PUBLIC)});
+  try{ await savePushSub(sub); }
+  catch(e){ // la suscripción era de otra cuenta en este dispositivo: crear una nueva
+    await sub.unsubscribe(); sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64uToU8(VAPID_PUBLIC)});
+    await savePushSub(sub);
+  }
+  if(!state.avisos.activo){ state.avisos.activo = true; saveState(); }
+}
+async function desactivarAvisos(){
+  const sub = await getPushSub();
+  if(!sub) return;
+  try{ await sb.from('push_subs').delete().eq('endpoint', sub.endpoint); }catch(e){}
+  await sub.unsubscribe();
+}
+async function refreshPushSub(){ // mantiene registrada la suscripción de este dispositivo
+  try{ const sub = await getPushSub(); if(sub && Notification.permission === 'granted' && navigator.onLine) await savePushSub(sub); }catch(e){}
+}
+
+async function renderAvisos(){
+  const el = document.getElementById('view-avisos');
+  const items = vencPendientes(Math.max(diasAviso(), 15));
+  el.innerHTML = `
+    <h2 class="section-title">Vencimientos</h2>
+    <p class="section-desc">Cuotas de préstamos y tarjetas que vencen en los próximos 15 días, y las atrasadas. Tocá uno para ir a cargarlo.</p>
+    <div class="grid cols-2">
+      <div class="card">
+        <h2>Próximos pagos</h2>
+        ${items.length ? vencHtml(items) : '<p class="empty">No tenés pagos pendientes en los próximos 15 días.</p>'}
+      </div>
+      <div class="card">
+        <h2>Notificaciones</h2>
+        <p class="hint">Te llega un aviso al celular aunque la app esté cerrada, a las 8 de la mañana.</p>
+        <div id="pushBox"><div class="push-state off"><span class="dot"></span>Revisando…</div></div>
+        <div class="field" style="margin-top:6px;">
+          <label for="avDias">Avisarme con anticipación de</label>
+          <select id="avDias">${[1,2,3,5,7,10].map(d=>`<option value="${d}" ${d===diasAviso()?'selected':''}>${d} ${d===1?'día':'días'}</option>`).join('')}</select>
+        </div>
+        <p class="note">También te avisamos el mismo día del vencimiento. Si un pago queda atrasado, lo vas a ver acá y en la campanita.</p>
+      </div>
+    </div>
+  `;
+  wireVenc(el, items);
+  document.getElementById('avDias').addEventListener('change', e=>{
+    state.avisos.dias = Number(e.target.value); saveState(); updateBell();
+    renderAvisos();
+  });
+  await renderPushBox();
+}
+async function renderPushBox(){
+  const box = document.getElementById('pushBox');
+  if(!box) return;
+  const ios = isIOS();
+  if(!pushSupported()){
+    box.innerHTML = ios && !isStandalone()
+      ? `<div class="push-state off"><span class="dot"></span>Falta un paso en iPhone</div><p class="note">Abrí la app en Safari, tocá <strong>Compartir → Agregar a pantalla de inicio</strong> y entrá desde ese ícono. Ahí vas a poder activar los avisos.</p>`
+      : `<div class="push-state bad"><span class="dot"></span>Este navegador no permite notificaciones.</div><p class="note">Probá con Chrome, Edge o Safari actualizados.</p>`;
+    return;
+  }
+  const perm = Notification.permission;
+  const sub = await getPushSub().catch(()=>null);
+  if(perm === 'denied'){
+    box.innerHTML = `<div class="push-state bad"><span class="dot"></span>Bloqueaste las notificaciones de esta app.</div><p class="note">Habilitalas en la configuración del navegador o del celular (permisos del sitio) y volvé a esta pantalla.</p>`;
+    return;
+  }
+  if(sub && perm === 'granted'){
+    box.innerHTML = `<div class="push-state"><span class="dot"></span>Avisos activados en este dispositivo</div>
+      <div class="btn-row"><button class="btn ghost" id="pushTest">Enviar aviso de prueba</button><button class="btn danger" id="pushOff">Desactivar</button></div>
+      <p class="note" id="pushMsg"></p>`;
+    document.getElementById('pushTest').addEventListener('click', async ()=>{
+      const m = document.getElementById('pushMsg'); m.textContent = 'Enviando…';
+      try{
+        await refreshPushSub();
+        const {data, error} = await sb.functions.invoke('avisos', {body: {test: true}});
+        if(error) throw error;
+        m.textContent = data && data.sent ? 'Listo: en unos segundos te llega la notificación.' : 'No se pudo entregar el aviso. Desactivá y volvé a activar.';
+      }catch(e){ m.textContent = navigator.onLine ? 'No se pudo enviar el aviso de prueba. Probá de nuevo en un rato.' : 'Necesitás internet para enviar el aviso de prueba.'; }
+    });
+    document.getElementById('pushOff').addEventListener('click', async ()=>{ await desactivarAvisos().catch(()=>{}); renderPushBox(); });
+    return;
+  }
+  box.innerHTML = `<div class="push-state off"><span class="dot"></span>Avisos apagados en este dispositivo</div>
+    <button class="btn" id="pushOn">Activar avisos</button><p class="note" id="pushMsg"></p>`;
+  document.getElementById('pushOn').addEventListener('click', async ()=>{
+    const m = document.getElementById('pushMsg'); m.textContent = 'Activando…';
+    try{ await activarAvisos(); renderPushBox(); }
+    catch(e){
+      m.textContent = e.message === 'permiso' ? 'Necesitamos tu permiso para mostrar notificaciones. Tocá Activar y elegí Permitir.'
+        : navigator.onLine ? 'No se pudieron activar los avisos. Probá de nuevo.' : 'Necesitás internet para activar los avisos.';
+    }
+  });
+}
+
+/* ============================= AJUSTES: categorías y métodos ============================= */
+const X_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function renderAjustes(){
+  const el = document.getElementById('view-ajustes');
+  const bloques = [
+    {k:'catGastos', t:'Categorías de gastos', h:'Aparecen al cargar un gasto y en el Resumen.'},
+    {k:'catIngresos', t:'Categorías de ingresos', h:'Aparecen al cargar un ingreso.'},
+    {k:'metodos', t:'Métodos de pago', h:'Efectivo, transferencia, billeteras…'},
+  ];
+  el.innerHTML = `
+    <h2 class="section-title">Categorías y métodos</h2>
+    <p class="section-desc">Agregá las tuyas o quitá las que no usás. Lo que ya cargaste no cambia.</p>
+    <div class="settings-grid">
+      ${bloques.map(b => `
+        <div class="card">
+          <h2>${b.t}</h2>
+          <p class="hint">${b.h}</p>
+          <div class="chips">${cfg()[b.k].map((c, i) => `<span class="chip">${esc(c)}<button data-chipdel="${b.k}" data-i="${i}" aria-label="Quitar ${esc(c)}" title="Quitar">${X_ICON}</button></span>`).join('')}</div>
+          <div class="add-row"><input type="text" id="add-${b.k}" placeholder="Nueva…" aria-label="Agregar a ${b.t}"><button class="btn" data-chipadd="${b.k}">Agregar</button></div>
+        </div>`).join('')}
+      <div class="card">
+        <h2>Tarjetas y préstamos</h2>
+        <p class="hint">Se administran en sus pestañas.</p>
+        <div class="btn-row"><button class="btn ghost" data-goto2="tarjetas">Ir a Tarjetas</button><button class="btn ghost" data-goto2="prestamos">Ir a Préstamos</button></div>
+      </div>
+    </div>
+  `;
+  el.querySelectorAll('[data-chipadd]').forEach(b => {
+    const k = b.dataset.chipadd, inp = document.getElementById('add-' + k);
+    const add = () => {
+      const v = inp.value.trim(); if(!v) return;
+      if(cfg()[k].some(x => x.toLowerCase() === v.toLowerCase())){ inp.value = ''; return; }
+      cfg()[k].push(v); saveState(); renderAjustes();
+      setTimeout(()=>{ const n = document.getElementById('add-' + k); n && n.focus(); }, 0);
+    };
+    b.addEventListener('click', add);
+    inp.addEventListener('keydown', e => { if(e.key === 'Enter') add(); });
+  });
+  el.querySelectorAll('[data-chipdel]').forEach(b => b.addEventListener('click', ()=>{
+    const k = b.dataset.chipdel, i = Number(b.dataset.i), name = cfg()[k][i];
+    if(cfg()[k].length <= 1){ alert('Dejá al menos una opción.'); return; }
+    if(!confirm(`¿Quitar "${name}"? Lo que ya cargaste con ese nombre se mantiene.`)) return;
+    cfg()[k].splice(i, 1); saveState(); renderAjustes();
+  }));
+  el.querySelectorAll('[data-goto2]').forEach(b => b.addEventListener('click', ()=>{ currentTab = b.dataset.goto2; renderAll(); window.scrollTo({top:0}); }));
 }
 
 /* ============================= LOGIN + INIT ============================= */
@@ -1644,7 +2139,9 @@ async function startApp(user){
   }
   document.getElementById('userEmail').textContent = user.email || '';
   showOnly('app');
+  if(location.hash === '#avisos'){ currentTab = 'avisos'; history.replaceState(null, '', location.pathname + location.search); }
   renderAll();
+  refreshPushSub();
   wireListeners();
 }
 
@@ -1653,24 +2150,27 @@ async function logout(){
     await flushSave();
     if(getMeta().dirty && !confirm('Hay cambios que todavía no se subieron a la nube (quedan guardados en este dispositivo y se suben la próxima vez que entres). ¿Cerrar sesión igual?')) return;
   }
+  try{ await withTimeout(desactivarAvisos(), 4000); }catch(e){}
   try{ await sb.auth.signOut(); }catch(e){ lsDel(AUTH_STORAGE_KEY); }
   currentUser = null; state = null; cloudChecked = false;
   showBanner(null);
   showAuth('Cerraste sesión.');
 }
 
-const FAB_TARGET = {resumen:['gastos','gas-monto','Gasto'], ingresos:['ingresos','ing-monto','Ingreso'], gastos:['gastos','gas-monto','Gasto'], tarjetas:['tarjetas','tc-facturado','Resumen']};
+const FAB_TARGET = {resumen:['gastos','gas-monto','Gasto'], ingresos:['ingresos','ing-monto','Ingreso'], gastos:['gastos','gas-monto','Gasto'], tarjetas:['tarjetas','tc-facturado','Resumen'], prestamos:['prestamos','np-nombre','Préstamo']};
 function updateFab(){
   const fab = document.getElementById('fab');
   if(!fab) return;
   const t = FAB_TARGET[currentTab];
-  fab.style.visibility = t ? 'visible' : 'hidden';
+  const show = t && !(currentTab === 'prestamos' && prestamoSubtab === 'nuevo');
+  fab.style.visibility = show ? 'visible' : 'hidden';
   if(t) document.getElementById('fabText').textContent = t[2];
 }
 function onFab(){
   const t = FAB_TARGET[currentTab];
   if(!t) return;
-  if(currentTab !== t[0]){ currentTab = t[0]; renderAll(); }
+  if(t[0] === 'prestamos'){ prestamoSubtab = 'nuevo'; renderAll(); }
+  else if(currentTab !== t[0]){ currentTab = t[0]; renderAll(); }
   const input = document.getElementById(t[1]);
   if(input){ input.closest('.card').scrollIntoView({behavior:'smooth', block:'start'}); setTimeout(()=>input.focus({preventScroll:true}), 350); }
 }
@@ -1697,6 +2197,13 @@ function wireListeners(){
   });
   document.getElementById('btnLogout').addEventListener('click', ()=>{ document.getElementById('menu').open = false; logout(); });
   document.getElementById('fab').addEventListener('click', onFab);
+  const goView = v => { currentTab = v; renderAll(); window.scrollTo({top:0}); };
+  document.getElementById('btnBell').addEventListener('click', ()=> goView('avisos'));
+  document.getElementById('btnAvisos').addEventListener('click', ()=> goView('avisos'));
+  document.getElementById('btnAjustes').addEventListener('click', ()=> goView('ajustes'));
+  if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => {
+    if(e.data && e.data.type === 'open-avisos' && state) goView('avisos');
+  });
   document.querySelectorAll('#menu .menu-pop button').forEach(b => b.addEventListener('click', ()=>{ document.getElementById('menu').open = false; }));
   document.addEventListener('click', e => { const m = document.getElementById('menu'); if(m.open && !m.contains(e.target)) m.open = false; });
   window.addEventListener('online', ()=>{ if(currentUser) syncWithCloud(); });

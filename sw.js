@@ -1,6 +1,6 @@
 /* Service worker de Mis Cuentas: deja la app abrible sin conexión.
    Los datos NO pasan por acá: las llamadas a Supabase van siempre directo a la red. */
-const CACHE = 'miscuentas-v2';
+const CACHE = 'miscuentas-v3';
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js';
 const SHELL = [
   './',
@@ -58,4 +58,33 @@ self.addEventListener('fetch', event => {
       return res;
     }))
   );
+});
+
+/* Avisos de vencimiento: llegan del servidor aunque la app esté cerrada. */
+self.addEventListener('push', event => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; } catch (e) { d = { body: event.data ? event.data.text() : '' }; }
+  event.waitUntil(self.registration.showNotification(d.title || 'Mis Cuentas', {
+    body: d.body || 'Tenés un vencimiento próximo.',
+    tag: d.tag || 'vencimientos',
+    renotify: true,
+    icon: './icons/icon-192.png',
+    badge: './icons/icon-192.png',
+    lang: 'es',
+    data: { url: d.url || './#avisos' }
+  }));
+});
+
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const url = new URL((event.notification.data && event.notification.data.url) || './#avisos', self.registration.scope).href;
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(wins => {
+    for (const w of wins) {
+      if (w.url.startsWith(self.registration.scope)) {
+        w.postMessage({ type: 'open-avisos' });
+        return w.focus();
+      }
+    }
+    return self.clients.openWindow(url);
+  }));
 });
