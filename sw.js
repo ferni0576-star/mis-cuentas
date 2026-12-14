@@ -1,6 +1,6 @@
 /* Service worker de Mis Cuentas: deja la app abrible sin conexión.
    Los datos NO pasan por acá: las llamadas a Supabase van siempre directo a la red. */
-const CACHE = 'miscuentas-v3';
+const CACHE = 'miscuentas-v4';
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js';
 const SHELL = [
   './',
