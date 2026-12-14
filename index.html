@@ -713,7 +713,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.min.js"></script>
 <script>
 /* ============================= ESTADO Y PERSISTENCIA ============================= */
-const CAT_GASTOS = ["Alquiler","Seguro","Alimentación","Transporte","Servicios (luz/agua/internet)","Salud","Educación","Entretenimiento","Otros Gastos"];
+const CAT_GASTOS = ["Alquiler","Seguro","Alimentación","Transporte","Luz","Agua","Internet","Celular","Salud","Educación","Entretenimiento","Otros Gastos"];
 const CAT_INGRESOS = ["Sueldo","Trabajo Independiente","Alquiler Recibido","Otros Ingresos"];
 const METODOS_PAGO = ["Efectivo","Transferencia","Débito","Tarjeta de Crédito","Otro"];
 const TARJETAS = ["Ueno Bank","Banco Continental","Mango","Cooperativa Universitaria","E-Club"];
@@ -884,6 +884,7 @@ function ensureConfig(s){
   if(!c.presupuestos || typeof c.presupuestos !== 'object'){ c.presupuestos = {}; ch = true; }
   if(!(Number(c.tipoCambio) > 0)){ c.tipoCambio = 7500; ch = true; }
   if(!Array.isArray(s.metas)){ s.metas = []; ch = true; }
+  if(!c._servSep){ separarServicios(s); ch = true; }
   const f = s.financiamientos || {};
   Object.keys(f).forEach(k => {
     if(f[k] && !f[k].tipo){ f[k].tipo = k === 'auto' ? 'Auto' : 'Cooperativa'; ch = true; }
@@ -891,6 +892,35 @@ function ensureConfig(s){
   return ch;
 }
 const cfg = () => state.config;
+
+/* "Servicios (luz/agua/internet)" pasa a ser Luz, Agua, Internet y Celular por separado.
+   Los gastos ya cargados se reubican según su descripción; los que no se reconocen quedan en "Otros servicios". */
+const SERV_VIEJA = 'Servicios (luz/agua/internet)';
+function servicioDe(texto){
+  const t = String(texto || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if(/(\bande\b|\bluz\b|electric|energia)/.test(t)) return 'Luz';
+  if(/(essap|\bagua\b|aguatera|junta de saneamiento)/.test(t)) return 'Agua';
+  if(/(internet|wifi|wi-fi|fibra|copaco|cable|tv\b|hogar)/.test(t)) return 'Internet';
+  if(/(celular|telefono|movil|\blinea\b|recarga|tigo|personal|claro|vox)/.test(t)) return 'Celular';
+  return null;
+}
+function separarServicios(s){
+  const c = s.config, NUEVAS = ['Luz', 'Agua', 'Internet', 'Celular'];
+  let otros = false;
+  (s.gastos || []).forEach(g => {
+    if(g.categoria !== SERV_VIEJA) return;
+    const nueva = servicioDe(`${g.descripcion || ''} ${g.comercio || ''}`);
+    if(nueva) g.categoria = nueva; else { g.categoria = 'Otros servicios'; otros = true; }
+  });
+  const p = c.presupuestos || {}, tc = c.tipoCat || {};
+  if(p[SERV_VIEJA]){ p['Otros servicios'] = p[SERV_VIEJA]; delete p[SERV_VIEJA]; otros = true; }
+  if(tc[SERV_VIEJA]){ tc['Otros servicios'] = tc[SERV_VIEJA]; delete tc[SERV_VIEJA]; }
+  const agregar = NUEVAS.filter(n => !c.catGastos.includes(n)).concat(otros && !c.catGastos.includes('Otros servicios') ? ['Otros servicios'] : []);
+  const i = c.catGastos.indexOf(SERV_VIEJA);
+  if(i >= 0) c.catGastos.splice(i, 1, ...agregar);
+  else if(agregar.length){ const j = c.catGastos.findIndex(x => /^otros/i.test(x)); c.catGastos.splice(j >= 0 ? j : c.catGastos.length, 0, ...agregar); }
+  c._servSep = true;
+}
 
 /* ---- datos que ya había en este navegador antes de la nube ---- */
 async function readLegacyData(){
@@ -2307,6 +2337,8 @@ function parseLocal(texto){
   const CLAVES = [
     ['alimen', /(super|almuerzo|cena|comida|desayuno|merienda|mercado|delivery|pedidos ?ya|monchis|restaurant|panader|carne|verdu|biggie|stock|real|salemma|casa rica)/],
     ['transp', /(nafta|combustible|gasolina|diesel|uber|bolt|muv|taxi|colectivo|bus|peaje|estacionamiento|petropar|shell|copetrol)/],
+    ['luz', /(\bande\b|\bluz\b|electricidad)/], ['agua', /(essap|\bagua\b)/],
+    ['internet', /(internet|wifi|fibra|copaco|cable)/], ['celular', /(celular|tigo|personal|claro|recarga|\blinea\b|telefono)/],
     ['servic', /(ande|essap|luz|agua|internet|tigo|personal|claro|copaco|celular|cable|wifi)/],
     ['salud', /(farmacia|medic|consulta|remedio|clinica|odontolog|dentista|laboratorio|punto farma|farmacenter)/],
     ['educ', /(colegio|facultad|universidad|curso|libro|escolar|matricula|clase)/],
@@ -2589,7 +2621,7 @@ async function verComprobante(id){
 }
 
 /* ============================= MI PLAN: presupuesto, salud financiera, metas y consejos ============================= */
-const NECESIDAD_DEF = ['alquil','segur','alimen','transp','servic','salud','educ'];
+const NECESIDAD_DEF = ['alquil','segur','alimen','transp','servic','luz','agua','internet','celular','salud','educ'];
 function tipoCat(c){
   const m = cfg().tipoCat || {};
   if(m[c]) return m[c];
@@ -2905,6 +2937,10 @@ const PALETA = ['#0F7B5A', '#2F6FDB', '#E08A1E', '#C2365A', '#7A52C7', '#1FA2A8'
 const CAT_ICO = [
   ['alimen', '<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 0-3 2-3 5s1 4 3 4v9"/>'],
   ['transp', '<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/>'],
+  ['luz', '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'],
+  ['agua', '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>'],
+  ['internet', '<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/>'],
+  ['celular', '<rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/>'],
   ['servic', '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'],
   ['salud', '<path d="M20 8.5c0 5-8 10.5-8 10.5S4 13.5 4 8.5A4 4 0 0 1 12 6a4 4 0 0 1 8 2.5z"/>'],
   ['educ', '<path d="M3 8l9-4 9 4-9 4z"/><path d="M7 10v5c3 2 7 2 10 0v-5"/>'],
